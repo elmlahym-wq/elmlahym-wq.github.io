@@ -12,3 +12,4 @@
 @media(max-width:600px){.name-stage{flex:initial;display:block}.js .hero-reel{animation-name:reelPhoneEnter}@keyframes reelPhoneEnter{from{transform:translateY(25px);opacity:0}to{transform:none;opacity:1}}}
 .feature-main .media-button,.feature-side .media-button{aspect-ratio:16/10}.media-button img,.media-button>video{object-fit:contain}.feature-side .media-button{background:var(--dark)}
 @media(max-width:600px){.hero{min-height:0;padding-bottom:48px}.feature-main .media-button,.feature-side .media-button{aspect-ratio:16/10}.hero-reel{background:var(--dark)}}
+.gallery.posters{grid-template-columns:repeat(3,1fr)}@media(max-width:600px){.gallery.posters{grid-template-columns:1fr 1fr;gap:14px}}

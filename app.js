@@ -58,7 +58,7 @@ document.querySelectorAll('[data-choice]').forEach(button=>button.addEventListen
  document.querySelectorAll('[data-choice]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
  image.src='assets/'+p.image;image.alt=p.alt;image.classList.remove('image-switch');requestAnimationFrame(()=>requestAnimationFrame(()=>image.classList.add('image-switch')));
  document.querySelector('#explorer-description').textContent=p.description;
- const opener=document.querySelector('#explorer-open');opener.dataset.project=key;opener.setAttribute('aria-label','Explore '+button.childNodes[0].textContent.trim());
+ const opener=document.querySelector('#explorer-open');opener.dataset.project=key;opener.setAttribute('aria-label','Explore project: '+button.childNodes[0].textContent.trim());
 }));
 const parts=[...document.querySelectorAll('.section-heading h2,.section-heading p,.feature,.explorer-index,.explorer-media,.clip,.development-feature>div,.code-projects article,.about-facts,.about-copy>p,.learning,.contact-section h2,.contact-rows a,.footer-top')];
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('waiting');revealObserver.unobserve(entry.target)}}),{threshold:.08});
@@ -72,7 +72,7 @@ document.querySelectorAll('.media-button').forEach(button=>{
 const heroVideo=document.querySelector('.hero-reel video');
 let motionPaused=reducedMotion.matches;
 const motionToggle=document.querySelector('.motion-toggle');
-if(motionToggle){motionToggle.hidden=reducedMotion.matches;motionToggle.onclick=()=>{motionPaused=!motionPaused;motionToggle.setAttribute('aria-pressed',String(motionPaused));motionToggle.setAttribute('aria-label',motionPaused?'Resume decorative motion':'Pause decorative motion');motionToggle.textContent=motionPaused?'Play':'Pause';if(motionPaused)heroVideo?.pause();else heroVideo?.play().catch(()=>{})}}
+if(motionToggle){motionToggle.hidden=reducedMotion.matches;motionToggle.onclick=()=>{motionPaused=!motionPaused;motionToggle.setAttribute('aria-pressed',String(motionPaused));motionToggle.setAttribute('aria-label',motionPaused?'Play decorative motion':'Pause decorative motion');motionToggle.textContent=motionPaused?'Play':'Pause';if(motionPaused)heroVideo?.pause();else heroVideo?.play().catch(()=>{})}}
 const visibilityObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting && !reducedMotion.matches && !motionPaused && !document.hidden)entry.target.play().catch(()=>{});else entry.target.pause()}),{threshold:.1});
 if(heroVideo){if(reducedMotion.matches){heroVideo.pause();heroVideo.removeAttribute('autoplay')}else visibilityObserver.observe(heroVideo)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause());else if(heroVideo && !reducedMotion.matches && !motionPaused && heroVideo.getBoundingClientRect().bottom>0)heroVideo.play().catch(()=>{})});

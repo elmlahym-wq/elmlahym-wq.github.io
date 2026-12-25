@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storyboard Studio · Live example</title>
+  <meta name="description" content="A video idea turned into hooks, a timed script, a shot-by-shot storyboard, captions and AI-video prompts.">
+  <link rel="icon" href="/favicon.svg">
+  <style>fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:inherit}.brief a,.top a{color:#ff7a45}#go,#status{display:none}</style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Storyboard <span>Studio</span></div>
+    <div id="status"></div><a href="https://github.com/elmlahym-wq/storyboard-studio">Source code</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel brief">
+      <h1>From a rough idea to a shot-by-shot plan</h1>
+      <p class="muted">Concept, voiceover script, storyboard, captions and AI-video prompts, built in four Claude passes.</p>
+      <p class="muted">This page replays one finished example. To write storyboards for your own ideas, run the <a href="https://github.com/elmlahym-wq/storyboard-studio">full app</a> with a Claude API key.</p>
+
+      <form id="brief-form">
+        <fieldset disabled aria-label="The brief behind this example">
+        <label>Video idea
+          <textarea name="idea" rows="5" dir="auto" required minlength="10" maxlength="2000"
+            placeholder="e.g. Promote a free two-day workshop where young people learn to film and edit with their phones."></textarea>
+        </label>
+        <div class="row">
+          <label>Length (seconds)
+            <input name="duration_seconds" type="number" min="10" max="180" value="30" required>
+          </label>
+          <label>Platform
+            <select name="platform">
+              <option value="instagram_reel">Instagram Reel</option>
+              <option value="tiktok">TikTok</option>
+              <option value="youtube_short">YouTube Short</option>
+              <option value="youtube">YouTube</option>
+              <option value="linkedin">LinkedIn</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Language
+            <select name="language">
+              <option value="palestinian_arabic">Palestinian Arabic</option>
+              <option value="msa">Modern Standard Arabic</option>
+              <option value="english">English</option>
+            </select>
+          </label>
+          <label>Tone
+            <input name="tone" dir="auto" maxlength="200" placeholder="warm, energetic">
+          </label>
+        </div>
+        <label>Audience
+          <input name="audience" dir="auto" maxlength="300" placeholder="young people aged 16-25">
+        </label>
+        <label class="check"><input type="checkbox" name="allow_music"> Allow music (off: voice, SFX and ambience only)</label>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" id="go" class="btn primary">Generate storyboard</button>
+          <button type="button" id="demo" class="btn primary">Replay example</button>
+          <button type="button" id="cancel" class="btn" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <ol id="stages" class="stages">
+        <li data-stage="concept"><b>Concept</b><span>3 hooks, pick the strongest</span></li>
+        <li data-stage="script"><b>Script</b><span>voiceover timed to length</span></li>
+        <li data-stage="storyboard"><b>Storyboard</b><span>shots, camera, SFX, prompts</span></li>
+        <li data-stage="review"><b>Review</b><span>timing and rules check</span></li>
+      </ol>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section class="panel output" id="output">
+      <div class="empty" id="empty">
+        <p>Your storyboard appears here.</p>
+        <p class="muted">Press <b>Replay example</b> to see a full result.</p>
+      </div>
+      <div id="result" hidden>
+        <div class="result-head">
+          <div>
+            <h2 id="title"></h2>
+            <p id="meta" class="muted"></p>
+          </div>
+          <div class="exports">
+            <button class="btn sm" data-export="srt">Captions .srt</button>
+            <button class="btn sm" data-export="prompts">AI prompts .md</button>
+            <button class="btn sm" data-export="json">JSON</button>
+            <button class="btn sm" data-export="print">Print / PDF</button>
+          </div>
+        </div>
+        <p id="sample-note" class="note" hidden></p>
+        <div id="cost" class="cost" hidden></div>
+        <p class="hint muted">Tip: click any voiceover or on-screen text to edit it. Exports use your edits.</p>
+        <div id="timeline" class="timeline" aria-label="Shot timeline"></div>
+        <div class="concept" id="concept"></div>
+        <h3>Storyboard</h3>
+        <div id="shots" class="shots"></div>
+        <div id="notes" class="notes"></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

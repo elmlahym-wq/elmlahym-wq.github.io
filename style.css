@@ -14,3 +14,5 @@
 @media(max-width:600px){.hero{min-height:0;padding-bottom:48px}.feature-main .media-button,.feature-side .media-button{aspect-ratio:16/10}.hero-reel{background:var(--dark)}}
 .gallery.posters{grid-template-columns:repeat(3,1fr)}@media(max-width:600px){.gallery.posters{grid-template-columns:1fr 1fr;gap:14px}}
 .wahaj-case-grid.cols-3{grid-template-columns:repeat(3,1fr)}@media(max-width:600px){.wahaj-case-grid.cols-3{grid-template-columns:1fr}}
+
+.feature-lead{margin-bottom:80px}.feature-lead .media-button{aspect-ratio:16/9;background:var(--dark)}.feature-lead .media-button img,.feature-lead .media-button>video{object-fit:cover}.feature-lead .media-action{right:auto;gap:50px}.feature-lead .feature-caption h3{font-size:var(--head)}@media(max-width:600px){.feature-lead{margin-bottom:50px}.feature-lead .media-action{right:12px}.feature-lead .feature-caption h3{font-size:28px}}

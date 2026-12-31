@@ -1,0 +1,17 @@
+{
+  "name": "ساعة كهرباء",
+  "short_name": "ساعة كهرباء",
+  "description": "شو بتشغّل بطاريتك، ولكم ساعة؟",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12333b",
+  "theme_color": "#12333b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

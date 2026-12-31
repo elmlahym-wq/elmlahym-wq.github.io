@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ساعة كهرباء: شو بتشغّل بطاريتك، ولكم ساعة؟</title>
+<meta name="description" content="اكتب بطاريتك وأجهزتك، وخذ خطة واضحة: شو تشغّل، لكم ساعة، وشو تطفي. بتشتغل بدون إنترنت.">
+<meta name="theme-color" content="#12333b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>ساعة كهرباء</h1>
+    <p>شو بتشغّل بطاريتك، ولكم ساعة؟ المهم أولا.</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <div class="inputs">
+    <p id="example-note" class="note" hidden>هذا مثال جاهز. غيّر الأرقام لبطاريتك وأجهزتك.</p>
+
+    <section class="panel" aria-labelledby="h-battery">
+      <h2 id="h-battery">البطارية</h2>
+      <fieldset class="types">
+        <legend>النوع</legend>
+        <div id="battery-types" class="segmented"></div>
+      </fieldset>
+      <div class="grid3" id="battery-fields"></div>
+      <p class="hint">الفولت والأمبير مكتوبين على البطارية. نسبة الشحن من شاشة المنظّم أو المحوّل. إذا البطارية قديمة، اكتب أمبير أقل من المكتوب.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-solar">
+      <label class="switch">
+        <input type="checkbox" id="solar-enabled">
+        <span id="h-solar" class="switch-title">عندي لوح شمسي</span>
+      </label>
+      <div id="solar-body" hidden>
+        <div class="grid2" id="solar-fields"></div>
+        <p class="hint">احسب ساعات الشمس القوية الباقية اليوم بس. بالغيم اكتب أقل، أو صفر.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-devices">
+      <h2 id="h-devices">الأجهزة</h2>
+      <p class="hint">مرتبة من الأهم للأقل. الواط هنا تقريبي، راجع الملصق على جهازك.</p>
+      <ul id="devices" class="devices"></ul>
+      <h3>أضف جهاز</h3>
+      <div id="presets" class="presets"></div>
+    </section>
+
+    <details class="panel">
+      <summary>أرقام الحساب، بتقدر تغيّرها</summary>
+      <div class="grid2" id="assumption-fields"></div>
+      <p class="hint">هذه أرقام عامة تقريبية. إذا عندك ورقة البطارية أو المحوّل، اكتب الأرقام اللي فيها.</p>
+    </details>
+  </div>
+
+  <section class="results" id="results" aria-labelledby="h-results" tabindex="-1">
+    <h2 id="h-results">الخطة</h2>
+    <div id="output"></div>
+    <div class="actions">
+      <button type="button" id="copy" class="primary">انسخ الخطة</button>
+      <button type="button" id="reset">ارجع للمثال</button>
+    </div>
+    <p id="status" class="hint" role="status"></p>
+    <details id="how">
+      <summary>كيف حسبناها؟</summary>
+      <div id="how-body"></div>
+    </details>
+    <p class="disclaimer">النتائج تقديرية. الجهاز الطبي لا تعتمد فيه على هذه الأداة وحدها: جهّز مصدر كهرباء بديل واسأل الطبيب أو الفني.</p>
+    <p class="hint">أرقامك محفوظة على جهازك فقط، وما بتنبعت لأي مكان.</p>
+  </section>
+</main>
+
+<a href="#results" class="bar" id="bar"><span id="bar-text"></span><span class="bar-go">شوف الخطة</span></a>
+
+<noscript><p class="wrap">الأداة بتحتاج تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

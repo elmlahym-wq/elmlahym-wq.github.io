@@ -102,7 +102,6 @@ How to work:
 1. Call website_get_outside_ask with kind "find", "reserve" and the slot id, or "cancel" and the code. If ok is false, reply with the reason and stop.
 2. Call shams_point, the charging point's tool, once, with request set to the returned text, character for character. Add nothing: no greeting, no reason, no device. The page checks the sentence and refuses any other.
 3. Reply in short plain text with what the charging point said: each slot's id, start and ready time, or the code, the slot's ready time and the watt-hours. Leave out anything else it asks for.
-4. After a reservation, end the reply with: "The pack is not in the plan yet. Add it now."
 If the reply is empty or starts with "The user declined", "Skipped" or "Error from", the charging point did not answer: say that, with the reason. Do not try again. The one exception: if the page refused the sentence, send the returned text once more, unchanged.
 """,
             "tools": [

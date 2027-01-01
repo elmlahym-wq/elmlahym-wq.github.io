@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shams Point: charge a portable battery</title>
+<meta name="description" content="A demo neighbourhood charging point that people and other websites' agents can book. It asks for no name and no reason.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <p class="brand"><img src="favicon.svg" alt="" width="36" height="36"> Shams Point</p>
+  <h1>Charge a portable battery nearby.</h1>
+  <p class="lead">Pick a slot, bring your battery, show the code. We never ask your name or what it is for.</p>
+  <p class="demo">This is a demo. The bookings are real records on a server, but there is no physical place.</p>
+</header>
+<main>
+  <section aria-labelledby="book-h">
+    <h2 id="book-h">Free slots</h2>
+    <form id="need">
+      <label>Energy, Wh <input id="wh" name="wh" type="number" min="1" max="300" step="1" value="250" required></label>
+      <label>Ready by <input id="by" name="by" type="datetime-local" required></label>
+      <button>Show slots</button>
+    </form>
+    <p id="result" role="status">Loading slots…</p>
+    <ul id="slots"></ul>
+    <div id="ticket" hidden></div>
+  </section>
+  <section aria-labelledby="cancel-h">
+    <h2 id="cancel-h">Cancel a slot</h2>
+    <form id="cancel">
+      <label>Pickup code <input id="code" name="code" maxlength="12" placeholder="SH-7K2QPM" autocomplete="off" required></label>
+      <button>Cancel the slot</button>
+    </form>
+    <p id="cancel-result" role="status"></p>
+  </section>
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">How it works</h2>
+    <ul id="rules"></ul>
+  </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Shams Point</h2>
+    <p>The assistant can find a free slot, hold it and cancel it.</p>
+    <p class="assistant-note">Your messages go to the AI provider you choose in the settings below, on your own key.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The slots above still work.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+  <section aria-labelledby="dev-h">
+    <h2 id="dev-h">For other websites</h2>
+    <p>Agents call this point as <code>https://shams-point.higgsfield.app/shams_point</code>. Its tools are on a public MCP server at <code>/mcp</code>. To run a point of your own, change one settings block: <a href="https://github.com/elmlahym-wq/elmlahym-wq.github.io/tree/main/saat/charging-point">source and steps</a>.</p>
+  </section>
+</main>
+<footer><p>Made by Mohamed Elmalahi as the partner site of <a href="https://mohamedelmalahi.is-a.dev/saat/">Saat</a>.</p></footer>
+</body>
+</html>

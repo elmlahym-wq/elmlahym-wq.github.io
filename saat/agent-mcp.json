@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "saat_home",
+  "front_man": "saat_planner",
+  "available": false,
+  "reason": "The network runs in the browser on a static site."
+}

@@ -195,6 +195,7 @@ function allocate(home, startHour, useSun) {
       gotHours,
       missingWh: left > EPS ? load * left : 0,
       firstMissing,
+      missing: left > EPS ? open.filter((slot) => !(slot in slots)).slice(0, Math.ceil(left / SLOT_HOURS - EPS)).sort((a, b) => a - b) : [],
       status: left <= EPS ? "full" : gotHours > EPS ? "partial" : "off",
       slots: Object.keys(slots).map(Number).sort((a, b) => a - b),
     };

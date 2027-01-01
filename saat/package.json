@@ -1,0 +1,6 @@
+{
+  "name": "saat",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test \"tests/*.test.mjs\" \"charging-point/tests/*.test.mjs\"" }
+}

@@ -1,0 +1,86 @@
+{
+  "brand": "Saat",
+  "networks": [
+    {
+      "name": "saat_home",
+      "front_man": "saat_planner",
+      "hocon": "./saat_home.network.json",
+      "description": "Plan 24 hours on a battery, and find a charging slot when it falls short.",
+      "tags": [
+        "agentified-website",
+        "energy"
+      ],
+      "sample_queries": [
+        "What runs short tonight, and when?",
+        "What if the sun is weak tomorrow and I turn off the fan?",
+        "My battery is at 50% now. Update the plan.",
+        "Find a charging slot that covers what is missing."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://shams-point.higgsfield.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls Shams Point only, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "saat_home",
+    "front_man": "saat_planner",
+    "available": false,
+    "reason": "The network runs in the browser on a static site."
+  },
+  "theme": {
+    "primary": "#101a33"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "saat_home",
+        "front_man": "saat_planner",
+        "aliases": [
+          "saat_home",
+          "saat_planner"
+        ],
+        "url": "saat_home"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_home_state",
+      "what_if",
+      "set_power",
+      "set_device",
+      "remove_device",
+      "add_top_up",
+      "clear_home",
+      "get_outside_ask",
+      "plan_hours"
+    ]
+  }
+}

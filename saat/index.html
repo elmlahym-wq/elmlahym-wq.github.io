@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saat: plan a day of battery power</title>
+<meta name="description" content="Plan 24 hours on a battery and a solar panel, with medical devices first. When energy falls short, an agent can ask a charging point for a slot without saying why.">
+<meta property="og:title" content="Saat: plan a day of battery power">
+<meta property="og:description" content="Medical devices first. Ask outside for energy without saying why.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="sky">
+  <div class="wrap">
+    <div class="bar">
+      <p class="brand"><img src="favicon.svg" alt="" width="34" height="34"> Saat <span lang="ar">ساعة</span></p>
+      <button type="button" id="language" class="quiet" lang="ar">العربية</button>
+    </div>
+    <h1 id="headline" aria-live="polite">Plan a day of battery power.</h1>
+    <p class="sub"><span id="sub"></span> <a id="fill" class="sunlink" href="#outside" data-t="fill" hidden>Fill the gap</a></p>
+    <div class="ribbon" id="ribbon">
+      <p class="reading" id="reading"></p>
+      <div class="track chart" id="chart" dir="ltr"></div>
+      <div class="track axis" id="axis" dir="ltr" aria-hidden="true"></div>
+      <ul id="rows" class="rows"></ul>
+    </div>
+    <p class="example" id="example" hidden><span data-t="example"></span> <button type="button" id="start-mine" class="quiet" data-t="startMine"></button></p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="columns">
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h" data-t="planHeading">Your home</h2>
+      <form id="power" novalidate>
+        <div class="fields">
+          <label><span data-t="batteryType"></span><select name="batteryType"><option value="lead" data-t="lead"></option><option value="lithium" data-t="lithium"></option></select></label>
+          <label><span data-t="volts"></span><input name="volts" type="number" inputmode="decimal" step="any"></label>
+          <label><span data-t="ampHours"></span><input name="ampHours" type="number" inputmode="decimal" step="any"></label>
+          <label><span data-t="charge"></span><input name="charge" type="number" inputmode="decimal" step="any"></label>
+          <label><span data-t="panelWatts"></span><input name="panelWatts" type="number" inputmode="decimal" step="any"></label>
+          <label><span data-t="packWh"></span><input name="packWh" type="number" inputmode="decimal" step="any"></label>
+        </div>
+        <details>
+          <summary data-t="assumptions"></summary>
+          <div class="fields">
+            <label><span data-t="reserveField"></span><input name="reserve" type="number" inputmode="decimal" step="any"></label>
+            <label><span data-t="inverter"></span><input name="inverter" type="number" inputmode="decimal" step="any"></label>
+            <label><span data-t="panelShare"></span><input name="panelShare" type="number" inputmode="decimal" step="any"></label>
+            <label><span data-t="sunFrom"></span><input name="sunFrom" type="number" inputmode="decimal" step="any"></label>
+            <label><span data-t="sunTo"></span><input name="sunTo" type="number" inputmode="decimal" step="any"></label>
+          </div>
+        </details>
+        <p class="error" id="power-error" role="alert"></p>
+      </form>
+      <h3 data-t="devices">Devices</h3>
+      <p class="soft" data-t="devicesNote"></p>
+      <ul id="devices" class="list"></ul>
+      <button type="button" id="add-device" data-t="addDevice">Add a device</button>
+
+      <section id="outside" aria-labelledby="out-h" tabindex="-1">
+        <h2 id="out-h" data-t="outHeading">Fill the gap from outside</h2>
+        <div id="ask-box">
+          <p data-t="outLead"></p>
+          <p class="sentence" id="ask-sentence" dir="ltr" lang="en"></p>
+          <p id="ask-stays"></p>
+          <p id="ask-part" class="soft"></p>
+          <p><a id="ask-open" class="button" target="_blank" rel="noopener" data-t="outOpen"></a></p>
+          <p class="soft" data-t="outDemo"></p>
+        </div>
+        <p id="ask-none" hidden></p>
+        <h3 data-t="packHeading"></h3>
+        <form id="pack" class="inline" novalidate>
+          <label><span data-t="packWhLabel"></span><input name="wh" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label><span data-t="packAt"></span><input name="at" type="datetime-local"></label>
+          <button data-t="packAdd"></button>
+        </form>
+        <p class="error" id="pack-error" role="alert"></p>
+        <ul id="packs" class="list"></ul>
+        <h3 data-t="logHeading">What left this home</h3>
+        <ol id="log" class="log" aria-live="polite"></ol>
+      </section>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" data-t="askHeading">Ask Saat</h2>
+      <p data-t="askLead"></p>
+      <p class="soft" data-t="askNote"></p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The plan still works.</p>
+      <div id="agent-app" dir="ltr">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="how-h" class="how">
+    <h2 id="how-h" data-t="howHeading">How it works</h2>
+    <ul id="how"></ul>
+    <p class="caution" data-t="caution"></p>
+    <p><button type="button" id="load-example" class="quiet" data-t="showExample"></button> <button type="button" id="erase" class="quiet" data-t="erase"></button></p>
+  </section>
+</main>
+<footer class="wrap"><p><span data-t="footer"></span> <a href="https://github.com/elmlahym-wq/elmlahym-wq.github.io/tree/main/saat" data-t="source"></a></p></footer>
+
+<dialog id="device-dialog" aria-labelledby="device-title">
+  <form id="device" novalidate>
+    <h2 id="device-title"></h2>
+    <div class="fields">
+      <label class="wide"><span data-t="name"></span><input name="name" maxlength="40" autocomplete="off"></label>
+      <label class="wide"><span data-t="category"></span><select name="category"></select></label>
+      <label><span data-t="watts"></span><input name="watts" type="number" inputmode="decimal" step="any"></label>
+      <label><span data-t="count"></span><input name="count" type="number" inputmode="numeric" step="1"></label>
+      <label><span data-t="hours"></span><input name="hours" type="number" inputmode="decimal" step="any"></label>
+      <label><span data-t="from"></span><input name="from" type="number" inputmode="decimal" step="any"></label>
+      <label><span data-t="to"></span><input name="to" type="number" inputmode="decimal" step="any"></label>
+    </div>
+    <p class="soft" data-t="allDay"></p>
+    <p class="error" id="device-error" role="alert"></p>
+    <p class="actions"><button data-t="save"></button> <button type="button" class="quiet" id="device-cancel" data-t="cancel"></button></p>
+  </form>
+</dialog>
+</body>
+</html>

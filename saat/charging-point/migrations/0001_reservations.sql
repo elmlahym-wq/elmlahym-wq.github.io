@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS reservations (
+  slot_id TEXT PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  wh INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);

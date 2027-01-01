@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shams_point",
+      "front_man": "shams_point",
+      "aliases": [
+        "shams_point"
+      ],
+      "url": "shams_point"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

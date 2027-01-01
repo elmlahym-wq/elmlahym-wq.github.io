@@ -1,0 +1,69 @@
+{
+  "brand": "Shams Point",
+  "networks": [
+    {
+      "name": "shams_point",
+      "front_man": "shams_point",
+      "hocon": "./shams_point.network.json",
+      "description": "Find, hold or cancel a charging slot for a portable battery at Shams Point.",
+      "tags": [
+        "agentified-website",
+        "energy"
+      ],
+      "sample_queries": [
+        "Charge 250 Wh, ready by tomorrow 18:00. My UTC offset is +02:00. Which slots fit?",
+        "When are you open, and how much can one slot charge? My UTC offset is +02:00.",
+        "Cancel the slot with pickup code SH-7K2QPM.",
+        "Can you deliver a charged battery to my home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://shams-point.higgsfield.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only this site's own MCP server."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shams_point",
+    "front_man": "shams_point",
+    "available": false,
+    "reason": "The network runs in the browser. Its booking tools are a separate public MCP server at /mcp."
+  },
+  "theme": {
+    "primary": "#17130a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shams_point",
+        "front_man": "shams_point",
+        "aliases": [
+          "shams_point"
+        ],
+        "url": "shams_point"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

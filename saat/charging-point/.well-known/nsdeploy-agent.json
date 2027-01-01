@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "shams_point",
+  "front_man": "shams_point",
+  "available": false,
+  "reason": "The network runs in the browser. Its booking tools are a separate public MCP server at /mcp."
+}

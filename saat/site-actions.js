@@ -101,7 +101,11 @@ const ACTIONS = [
       slotId: { type: "string", description: "For reserve: the slot id, such as 20270102-1100-A." },
       code: { type: "string", description: "For cancel: the pickup code, such as SH-7K2QPM." },
     }, ["kind"]),
-    execute: (args) => askText(home, args),
+    // Only the sentence: the agent that talks to another site gets no device and no plan.
+    execute: (args) => {
+      const { ok, text, reason } = askText(home, args);
+      return ok ? { ok, text } : { ok, reason };
+    },
   },
 ];
 

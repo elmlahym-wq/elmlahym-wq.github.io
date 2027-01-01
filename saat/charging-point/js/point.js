@@ -27,9 +27,9 @@ export const MAX_WH = CONFIG.socketWatts * CONFIG.slotHours;
 const HOUR = 3600000;
 const two = (n) => String(n).padStart(2, "0");
 
-/** Minutes east of UTC for "+02:00", or null when it is not an offset. */
+/** Minutes east of UTC for "+02:00" or "UTC+02:00", or null when it is not an offset. */
 export function offsetMinutes(text) {
-  const match = /^([+-])(\d{2}):(\d{2})$/.exec(String(text ?? ""));
+  const match = /^(?:UTC)?([+-])(\d{2}):(\d{2})$/i.exec(String(text ?? ""));
   if (!match || Number(match[2]) > 14 || Number(match[3]) > 59) return null;
   return (match[1] === "-" ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));
 }
@@ -82,7 +82,7 @@ export function openSlots(now, minutes) {
 function zone(args) {
   const text = CONFIG.utcOffset === "caller" ? args.utcOffset : CONFIG.utcOffset;
   const minutes = offsetMinutes(text);
-  return minutes === null ? null : { text, minutes };
+  return minutes === null ? null : { text: text.replace(/^UTC/i, ""), minutes };
 }
 
 const ZONE_REFUSAL = { ok: false, reason: "utcOffset must look like +02:00." };

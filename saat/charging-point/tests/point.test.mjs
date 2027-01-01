@@ -16,6 +16,7 @@ class MemoryStore {
 test("offsets and times are read strictly", () => {
   assert.equal(offsetMinutes("-08:00"), -480);
   assert.equal(offsetMinutes("+05:30"), 330);
+  assert.equal(offsetMinutes("UTC+02:00"), 120);
   for (const bad of ["2", "+2:00", "+19:00", undefined]) assert.equal(offsetMinutes(bad), null);
   assert.equal(readTime("2027-02-31 10:00"), null);
   assert.equal(readTime("2027-01-02 25:00"), null);
